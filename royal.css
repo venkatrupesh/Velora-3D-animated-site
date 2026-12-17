@@ -1,0 +1,423 @@
+body header.solid {
+  background: linear-gradient(#090501df, transparent);
+}
+.overture {
+  height: 225svh;
+  position: relative;
+  background: #080402;
+}
+body #fragrance {
+  position: absolute;
+  top: 100svh;
+  scroll-margin: 0;
+  width: 100%;
+  height: 1px;
+  background: none;
+}
+.theatre {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.theatre .hero,
+.salon {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+.theatre .hero {
+  z-index: 2;
+}
+.salon {
+  display: grid;
+  grid-template-columns: 29% 42% 29%;
+  align-items: center;
+  padding: 0 7%;
+  isolation: isolate;
+  overflow: hidden;
+}
+.setting,
+.shimmer,
+.houseLight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -3;
+}
+.setting {
+  background:
+    linear-gradient(90deg, #05020196, transparent 43% 56%, #050201a8),
+    linear-gradient(0deg, #090401, transparent 15%),
+    url(/atelier.webp) center/100% 100%;
+}
+.shimmer {
+  background: radial-gradient(ellipse closest-side, #ffad422f, transparent);
+  inset: 2% 25% 0;
+  animation: breathe 4s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.25;
+    transform: scale(1.4) translateX(8%);
+  }
+}
+.royalCopy,
+.purchase {
+  position: relative;
+  z-index: 1;
+}
+.royalCopy h2 {
+  font-size: min(7.8vw, 13vh);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  margin: 4vh 0;
+}
+.royalCopy em {
+  display: block;
+}
+.royalCopy p {
+  font-size: clamp(13px, 1.07vw, 19px);
+  color: #efe2ce;
+}
+.royalCopy .line {
+  margin-top: 4vh;
+  color: #efd2a0;
+  border-color: #e5b87b77;
+  padding-bottom: 10px;
+}
+.royalCopy .line:hover {
+  border-color: currentColor;
+}
+.bottleFocus {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.still {
+  position: absolute;
+  bottom: 21.3%;
+  width: min(40svh, 89%);
+  aspect-ratio: 1042/1411;
+  filter: drop-shadow(0 18px 12px #080201b3);
+}
+.still img,
+.still span {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.still span {
+  mask: url(/flacon.webp) center/contain no-repeat;
+  background: linear-gradient(
+      112deg,
+      transparent 42%,
+      #ffefbd5e 50%,
+      transparent 56%
+    )
+    100% 0/320% 100%;
+  animation: sweep 5.5s infinite;
+  mix-blend-mode: screen;
+}
+@keyframes sweep {
+  0%,
+  18% {
+    background-position: 100% 0;
+  }
+  64%,
+  100% {
+    background-position: 0 0;
+  }
+}
+.salon .inspect {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: #f3d8a7;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  padding: 10px;
+  white-space: nowrap;
+}
+.inspect:hover {
+  color: white;
+}
+.salon .stage {
+  background: transparent;
+  position: absolute;
+  inset: 8% 0 auto;
+  width: 100%;
+  min-height: 0;
+  height: 81%;
+}
+.salon .stage img {
+  mix-blend-mode: normal;
+  object-fit: contain;
+}
+.salon .stage small {
+  bottom: 3%;
+  font-size: 9px;
+}
+.salon .alternate:before {
+  background: #150803;
+}
+.salon .spray {
+  top: 30%;
+}
+.purchase {
+  width: min(100%, 330px);
+  justify-self: end;
+}
+.purchase small:before {
+  display: none;
+}
+.purchase .choices {
+  margin: 23px 0 28px;
+  gap: 0;
+  border-block: 1px solid #dfbd8055;
+}
+.purchase .choices button {
+  flex: 1;
+  color: #ddd1c1;
+  border: 0;
+  position: relative;
+  white-space: nowrap;
+  background: none;
+  padding: 18px 0;
+  font-size: clamp(13px, 1.1vw, 17px);
+}
+.purchase .choices button:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: #f5ca81;
+  transform: scaleX(0);
+  transition: transform 0.42s;
+}
+.purchase .choices button:is([aria-pressed="true"], :hover) {
+  color: #ffdd9e;
+}
+.purchase .choices button:is([aria-pressed="true"], :hover):after {
+  transform: scaleX(1);
+}
+.purchase button {
+  justify-content: center;
+}
+.selection {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font: 400 clamp(23px, 2vw, 34px) var(--serif);
+}
+.selection span {
+  animation: reveal 0.45s;
+}
+.selection em {
+  font-style: normal;
+}
+.purchase .cta {
+  width: 100%;
+  gap: 16px;
+  background: linear-gradient(108deg, #ca8846, #ffe4ad, #d39d61, #fff1cc);
+  background-size: 180%;
+  margin-top: 24px;
+  transition: background-position 0.6s;
+}
+.purchase .cta:hover {
+  background-position: 100%;
+}
+body #house {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0a0502;
+  min-height: 92svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.houseLight {
+  background:
+    linear-gradient(#080401, transparent 30%, #12070255 65%, #0a100c),
+    radial-gradient(ellipse at center, #0e0603d1, #08040366),
+    url(/n3.webp) center 55% / cover;
+  inset: -10%;
+}
+#house .copy {
+  max-width: 780px;
+  padding: 95px 8%;
+}
+#house small {
+  justify-content: center;
+}
+#house small:before {
+  display: none;
+}
+#house h2 {
+  font-size: clamp(60px, 7.5vw, 130px);
+}
+@media (max-aspect-ratio: 6/5) and (min-width: 761px) {
+  .salon {
+    padding: 0 4%;
+  }
+  .still {
+    bottom: auto;
+  }
+  .setting {
+    background-size: cover;
+  }
+  .royalCopy p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .salon {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0 7%;
+  }
+  .setting {
+    background:
+      linear-gradient(0deg, #090503 0%, #090503 39%, transparent 58%),
+      url(/atelier.webp) 50% 0 / auto 62% no-repeat;
+  }
+  .bottleFocus {
+    position: absolute;
+    top: 6%;
+    width: 100%;
+    height: 45%;
+    left: 0;
+  }
+  .still {
+    width: auto;
+    height: 80%;
+    bottom: 3%;
+  }
+  .salon .inspect {
+    top: 50%;
+    bottom: auto;
+    font-size: 9px;
+    padding: 3px 12px;
+  }
+  .salon .stage {
+    height: 100%;
+    top: 0;
+  }
+  .salon .stage small {
+    display: none;
+  }
+  .royalCopy {
+    margin-top: 56svh;
+    text-align: center;
+  }
+  .royalCopy h2 {
+    font-size: min(14vw, 7.7svh);
+    margin: 1.5svh 0;
+  }
+  .royalCopy em {
+    display: inline;
+  }
+  .royalCopy small {
+    justify-content: center;
+    font-size: 9px;
+  }
+  .royalCopy small:before,
+  .royalCopy p,
+  .purchase small {
+    display: none;
+  }
+  .royalCopy .line {
+    position: absolute;
+    top: 34svh;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    white-space: nowrap;
+    font-size: 9px;
+    padding: 5px;
+  }
+  .purchase {
+    width: min(100%, 360px);
+  }
+  .purchase .choices {
+    margin: 1.4svh 0;
+  }
+  .purchase .choices button {
+    padding: 1.35svh 0;
+  }
+  .selection {
+    font-size: 21px;
+  }
+  .purchase .cta {
+    height: clamp(39px, 5.8svh, 56px);
+    margin-top: 1.5svh;
+  }
+}
+@media (max-height: 610px) and (orientation: landscape) {
+  .salon {
+    display: grid;
+    padding: 0 4%;
+    grid-template-columns: 30% 40% 30%;
+  }
+  .setting {
+    background-size: cover;
+  }
+  .bottleFocus {
+    position: relative;
+    height: 100%;
+    top: 0;
+  }
+  .still {
+    height: 54%;
+    bottom: 20%;
+  }
+  .royalCopy {
+    margin: 0;
+    text-align: left;
+  }
+  .royalCopy h2 {
+    font-size: 7vw;
+  }
+  .royalCopy em {
+    display: block;
+  }
+  .royalCopy .line {
+    position: static;
+    transform: none;
+    font-size: 8px;
+  }
+  .salon .inspect {
+    bottom: 3%;
+    top: auto;
+  }
+  .purchase .cta {
+    margin-top: 10px;
+  }
+  .purchase .choices {
+    margin: 12px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overture {
+    height: auto;
+  }
+  .theatre {
+    height: auto;
+    position: relative;
+  }
+  .theatre .hero,
+  .salon {
+    position: relative;
+    height: 100svh;
+  }
+}

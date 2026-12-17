@@ -1,0 +1,200 @@
+/* Shared page margins. Keep the artwork and animation layers independent. */
+:root {
+  --gutter: 7%;
+}
+header,
+.under,
+.maison {
+  padding-inline: var(--gutter);
+}
+header nav a {
+  white-space: nowrap;
+  min-height: 40px;
+}
+header :is(.menu, .bag),
+.under > * {
+  min-height: 36px;
+}
+.salon .inspect[hidden] {
+  display: none;
+}
+.salon .inspect {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  z-index: 3;
+}
+button.still {
+  display: block;
+  cursor: zoom-in;
+}
+:where(button, a, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+.letters .line {
+  color: var(--gold);
+  margin-top: 22px;
+}
+.legal div {
+  flex-wrap: wrap;
+}
+.legal button,
+.legal span {
+  white-space: nowrap;
+}
+.maison .legal button {
+  padding-block: 8px;
+}
+.maison .letters a:hover {
+  text-decoration: none;
+}
+.drawer {
+  width: min(465px, 100%);
+  padding: clamp(24px, 4vw, 44px);
+  overscroll-behavior: contain;
+}
+.drawer h3 {
+  margin: 30px 0 24px;
+  font-size: clamp(32px, 4vw, 40px);
+  line-height: 1.07;
+}
+.drawer .close {
+  padding: 7px;
+  top: 14px;
+  right: 16px;
+}
+.drawer p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 18px 0;
+}
+.drawer .row {
+  display: grid;
+  grid-template-columns: 24% 1fr auto;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.drawer .row img {
+  width: 100%;
+}
+.drawer .qty {
+  gap: 10px;
+  width: fit-content;
+  border: 1px solid #c9b9a5;
+}
+.drawer .qty button {
+  padding: 9px;
+}
+.drawer .subtotal {
+  border-top: 1px solid #bcac98;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 22px;
+  font-weight: 500;
+}
+.drawer .availability {
+  font-size: 13px;
+}
+@media (min-width: 761px) and (aspect-ratio>1/1) {
+  .hero .lead {
+    margin-left: var(--gutter);
+  }
+  .pin .track {
+    left: var(--gutter);
+    right: var(--gutter);
+  }
+  header nav {
+    gap: clamp(16px, 2.5vw, 44px);
+  }
+  header nav a {
+    font-size: clamp(10px, 0.8vw, 12px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) and (aspect-ratio>1/1) {
+  :root {
+    --gutter: 4%;
+  }
+  header nav {
+    left: 53%;
+    gap: 1.6vw;
+  }
+  header nav a {
+    font-size: 10px;
+    letter-spacing: 0.095em;
+  }
+  header .logo {
+    font-size: 24px;
+  }
+  .theatre .salon {
+    padding-inline: var(--gutter);
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  :root {
+    --gutter: 6%;
+  }
+  .open #primary {
+    padding-inline: var(--gutter);
+    gap: 6px;
+  }
+  .open #primary a {
+    width: 100%;
+    padding: 9px 0;
+  }
+  .directory {
+    gap: 30px 12px;
+  }
+  .maison .legal {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px 6px;
+    font-size: 11px;
+  }
+  .legal div {
+    grid-row: 1;
+    grid-column: 1/-1;
+    gap: 4px 15px;
+    justify-content: flex-start;
+  }
+  .legal span:last-child {
+    justify-self: end;
+  }
+  .mast {
+    gap: 8px;
+  }
+  .mast a:last-child {
+    gap: 6px;
+  }
+  .maison .directory > div:not(.letters) > :is(a, button) {
+    min-height: 36px;
+    margin: 0;
+  }
+  .directory h4 {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait),
+  (max-aspect-ratio: 9/10) {
+  .salon .inspect {
+    left: auto;
+    right: var(--gutter);
+    top: 15%;
+    transform: none;
+  }
+}
+@media (max-width: 360px) {
+  .drawer {
+    padding-inline: 18px;
+  }
+  .drawer .row {
+    font-size: 13px;
+  }
+  .legal div {
+    gap: 4px 9px;
+  }
+}
+.maison .legal span {justify-content:flex-start}

@@ -1,0 +1,265 @@
+/* Each outgoing stage holds in place as the feathered edge travels over it. */
+@media (prefers-reduced-motion: no-preference) {
+  body .overture {
+    height: 318svh;
+    margin-bottom: -100svh;
+  }
+  body .houseRun {
+    height: 218svh;
+    margin-bottom: -100svh;
+    position: relative;
+    pointer-events: none;
+  }
+  body .houseRun #house {
+    position: sticky;
+    top: 0;
+    pointer-events: auto;
+  }
+  body .journey {
+    height: 642svh;
+    margin-bottom: -100svh;
+    pointer-events: none;
+  }
+  body .journey .pin {
+    height: 100svh;
+    pointer-events: auto;
+  }
+  body #house,
+  body .pin,
+  body #ritual {
+    mask-image: linear-gradient(
+      180deg,
+      transparent var(--lip, 0%),
+      black var(--feather, 0%)
+    );
+  }
+}
+body .pin {
+  background: #090705;
+}
+body .pin .aura {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: opacity 0.86s;
+  filter: saturate(0.88);
+  z-index: -3;
+  animation: floatLens 14s ease-in-out infinite alternate;
+}
+@keyframes floatLens {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.17) translateX(2%);
+  }
+}
+.pin:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #10060433,
+      transparent 28%,
+      #0a05038a 65%,
+      #060505bb
+    ),
+    radial-gradient(ellipse at 30% 45%, #e4984330, transparent 52%);
+  z-index: -1;
+}
+.pin .botany {
+  opacity: var(--focus, 1);
+  position: relative;
+}
+.pin .specimen.measure {
+  animation: none;
+}
+.pin .chapter,
+.pin .track {
+  z-index: 2;
+}
+.pin .track {
+  background: linear-gradient(180deg, #0b060300, #08050488);
+  border-radius: 0;
+}
+.pin .chapter small {
+  line-height: 1.55;
+  white-space: nowrap;
+  font-size: clamp(9px, 0.85vw, 12px);
+}
+.pin .chapter p {
+  color: #f1e4cf;
+  text-shadow: 0 1px 10px #000;
+}
+.pin .chapter .opening p {
+  min-height: 0;
+  max-width: 28ch;
+}
+.pin .opening h2 {
+  line-height: 0.9;
+}
+.pin .opening .line {
+  color: #f4ce96;
+}
+.break,
+.release {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.release img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  filter: drop-shadow(0 12px 16px #08040296);
+}
+.pin .chapter {
+  opacity: calc(1 - var(--release, 0) * 0.27);
+}
+.pin .track button {
+  background: none;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .pin .aura {
+    background-position: 25% center;
+  }
+  .pin:before {
+    background: linear-gradient(transparent 28%, #080403cc 68%, #080403eb);
+  }
+  .pin .chapter h2 br {
+    display: none;
+  }
+  .pin .chapter h2 em:before {
+    content: " ";
+  }
+  .pin .chapter .opening p {
+    max-width: 100%;
+  }
+  .pin .track button {
+    font-size: clamp(15px, 4.5vw, 24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .houseRun,
+  .journey,
+  #ritual {
+    background: #0c0704;
+  }
+  .pin,
+  #house,
+  #ritual {
+    mask-image: linear-gradient(transparent, black 6%, black 96%, transparent);
+  }
+}
+body .pin,
+body #house,
+body #ritual,
+.theatre {
+  overflow: clip;
+}
+.pin .track {
+  background: transparent;
+}
+.pin:after {
+  position: absolute;
+  content: "";
+  inset: 75% 0 0;
+  pointer-events: none;
+  background: linear-gradient(transparent, #070403cf);
+}
+.pin .track button {
+  color: #f3e6d0;
+}
+.pin .track button[aria-pressed="true"] {
+  color: #ffce87;
+}
+.pin .break {
+  mask-image: linear-gradient(90deg, black 42%, transparent 63%);
+}
+.pin:not(.tone-1) .aura {
+  filter: saturate(0.95);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .salon .bottleFocus,
+  .salon .royalCopy,
+  .salon .purchase,
+  .salon .inspect,
+  body #house .atomizer,
+  body #house .manifesto,
+  body #house canvas,
+  .pin .botany,
+  .pin .track,
+  .pin .chapter,
+  .pin .break,
+  .pin .release {
+    filter: opacity(var(--leave, 1));
+    translate: 0 var(--retreat, 0);
+  }
+  .pin .break,
+  .pin .release,
+  .pin .chapter,
+  .pin .track {
+    filter: opacity(calc(var(--leave, 1) * var(--enter, 1)));
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .pin .break {
+    mask-image: linear-gradient(180deg, black 48%, transparent 68%);
+  }
+  body .pin .aura {
+    background-position: 7% center;
+  }
+}
+body #house canvas {
+  translate: 0 0;
+}
+body .pin .aura {
+  background-color: #090705;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pin .chapter .story {
+    animation: unfold 0.55s ease-out;
+  }
+}
+.pin .release img {
+  will-change: transform, opacity;
+}
+.tone-1 .pin .aura {
+  filter: saturate(0.72) brightness(0.48);
+}
+.pin .aura {
+  transition:
+    opacity 0.86s,
+    filter 1s;
+}
+.tone0 .pin .botany .specimen {
+  animation: none;
+}
+body .pin .release img {
+  filter: none;
+}
+.pin .break,
+.pin .release {
+  contain: strict;
+}
+body .pin .break,
+body .pin .release {
+  filter: none;
+  opacity: calc(var(--leave, 1) * var(--enter, 1));
+}
+body .pin[data-breaking="yes"] .aura {
+  animation-play-state: paused;
+}
+body .pin .break {
+  mask-image: none;
+  will-change: transform;
+}
+body .pin[data-breaking="yes"][data-entered] {
+  mask-image: none;
+  isolation: isolate;
+}
