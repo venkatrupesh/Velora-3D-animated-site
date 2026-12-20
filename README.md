@@ -16,18 +16,33 @@ Open the Local address printed by Vite. Use Ctrl+C to stop it. Opening index.htm
     npm run build
     npm run preview
 
-Deploy the entire dist directory to the root of a static host. The production preview command is for local inspection. No API keys are needed. Fonts are bundled from Fontsource. The lazy-loaded 3D module includes Three.js and may trigger Vite's 500 kB advisory.
+Static hosting of dist enables browsing only. Deploy the full repository to Vercel for checkout. The production preview command is for local inspection. No API keys are needed. Fonts are bundled from Fontsource. The lazy-loaded 3D module includes Three.js and may trigger Vite's 500 kB advisory.
 
 ## Tour
 
 - Select the bottle in The Fragrance. Drag horizontally or focus the viewer and press left/right arrow keys. Scrolling shifts the camera. WebGL 2 uses procedural geometry and studio lights in Scene.jsx. Fallback.jsx uses CSS perspective and layers on unsupported devices. Both are interpretations of the campaign artwork. The selected size changes the campaign image and the viewer geometry. Proportions are illustrative.
 - Choose 10 ml, 50 ml or 100 ml in The Fragrance. The bag stores quantities in localStorage under velora. Minus removes an item at zero.
 - Select a fragrance note to change the ingredient image. OS reduced motion disables automatic motion.
-- main.jsx contains example USD pricing, product data, content and interactions. public contains generated campaign and catalog images. style.css controls color and layout.
+- catalog.js contains example USD pricing and product data. public contains generated campaign and catalog images. style.css controls color and layout.
 
-## Before commercial launch
+## Editions and checkout
 
-Replace example copy, pricing and imagery with approved assets. The bag saves selections only. Checkout and email collection are disabled. Connect live services with server-side price and stock validation before accepting orders. Test WebGL on target hardware, including mobile Safari.
+The Editions link opens two additional chapters after The Ritual. Scroll or select the fragrance names. Reduced motion shows both chapters in sequence. Rose Velours and Cédrat Verde are proposed products with generated artwork and example prices. The five bag slots follow catalog.js order. Keep that order when changing the catalog or migrate saved bags.
+
+Run local checks with `node --test tests/store.test.js` and `npm run build`. Plain Vite serves only the storefront. Vercel runs the Node handlers in api/. Use the Vite framework preset, project root containing package.json and the default dist output. Confirm which Git repository your Vercel project watches before merging.
+
+### Stripe sandbox
+
+1. Use the selling business's Stripe account. In test mode register the public HTTPS address ending in /api/webhook for checkout.session.completed. Use a stable, publicly reachable deployment URL.
+2. Set CHECKOUT_MODE=test, STORE_URL to that exact origin without a trailing slash, STRIPE_SECRET_KEY to a test secret key and STRIPE_WEBHOOK_SECRET to the endpoint signing secret in Vercel environment variables. Redeploy. Open the same origin. Avoid committing secrets or exposing them via VITE_ variables. Leave CHECKOUT_MODE off for browsing only.
+3. Test a mixed bag, cancelled payment and approved test card in hosted Checkout. Confirm quantities, USD total, US address and payment in Stripe. Verify the webhook received HTTP 200 and the payment metadata includes velora_paid_session. Test a declined card and webhook retries. Test mode does not transfer money.
+4. The browser return uses a temporary session cookie and verifies paid status through Stripe. A signed webhook separately marks the matching PaymentIntent. Stripe stores the transaction, customer details and item references. Match the payment to its Checkout Session for shipping details. Review paid status and refunds in Stripe before manual dispatch. Keep a shipment record keyed by payment ID to avoid duplicate shipments.
+
+### Before accepting payment
+
+Obtain merchant approval and confirm products, imagery, pricing, stock, US shipping eligibility for perfume, tax handling, customer support, privacy and return policies. This version collects a US shipping address, adds no separate shipping fee or automatic tax, and has no stock reservation, automatic fulfillment or returns system. Configure the seller's required fees and tax treatment before launch. Use commercial hosting and enable payment receipts in Stripe as appropriate.
+
+Once sandbox tests pass, configure a live webhook on the production domain, replace both secrets in production only, set the exact production STORE_URL and CHECKOUT_MODE=live and redeploy. Monitor webhook delivery and reconcile paid orders in Stripe. To disable new checkouts set CHECKOUT_MODE=off and redeploy. Existing open sessions can still accept payments until expired in Stripe. Reconcile pending events and orders manually during downtime.
 
 ## Scent journey
 

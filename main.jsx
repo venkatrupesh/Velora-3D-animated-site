@@ -28,16 +28,20 @@ import { Opening } from "./Opening.jsx";
 import Footer, { information } from "./Footer.jsx";
 import "./launch.css";
 import "./layout.css";
+import Editions from "./Editions.jsx";
+import Checkout, { useReturn } from "./Checkout.jsx";
+import { products, restoreCart, limit } from "./catalog.js";
 gsap.registerPlugin(ScrollTrigger);
 const Scene = lazy(() => import("./Scene.jsx"));
 const sizes = [10, 50, 100],
-  prices = [49, 169, 249],
+  prices = products.map((p) => p.price),
   names = ["Travel Spray", "Signature", "Grand Flacon"];
 const links = [
   ["fragrance", "The Fragrance"],
   ["house", "Our House"],
   ["notes", "Notes"],
   ["ritual", "The Ritual"],
+  ["editions", "Editions"],
 ];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function Showcase({ selected }) {
@@ -109,11 +113,12 @@ function App() {
     [panel, P] = useState("");
   const [cart, C] = useState(() => {
     try {
-      return JSON.parse(localStorage.velora);
+      return restoreCart(JSON.parse(localStorage.velora));
     } catch {
-      return [0, 0, 0];
+      return restoreCart();
     }
   });
+  const notice = useReturn(P, C);
   const focusBottle = useRef(false);
   useEffect(() => {
     if (!spin && focusBottle.current)
@@ -135,10 +140,12 @@ function App() {
   const count = cart.reduce((s, n) => s + n, 0),
     total = cart.reduce((s, n, i) => s + n * prices[i], 0);
   function adjust(i, d) {
-    C((old) => old.map((n, j) => (j === i ? Math.max(0, n + d) : n)));
+    C((old) =>
+      old.map((n, j) => (j === i ? Math.min(limit, Math.max(0, n + d)) : n)),
+    );
   }
-  function add() {
-    adjust(selected, 1);
+  function add(index) {
+    adjust(index, 1);
     P("Your bag");
   }
   useEffect(() => {
@@ -365,7 +372,7 @@ function App() {
                   <span key={selected}>{names[selected]}</span>
                   <em>${prices[selected]}</em>
                 </div>
-                <button className="cta" onClick={add}>
+                <button className="cta" onClick={() => add(selected)}>
                   <ShoppingBag size={18} />
                   Add to bag
                 </button>
@@ -378,6 +385,7 @@ function App() {
         </div>
         <Journey reduced={reduced} scroll={scroll} />
         <Ritual reduced={reduced} />
+        <Editions add={add} scroll={scroll} reduced={reduced} />
       </main>
       <Footer open={P} count={count} />
       <dialog
@@ -398,6 +406,7 @@ function App() {
           <X />
         </button>
         <h3>{panel}</h3>
+        {panel === "Your bag" && notice && <p role="status">{notice}</p>}
         {information[panel] ? (
           information[panel].map((line) => <p key={line}>{line}</p>)
         ) : count ? (
@@ -406,15 +415,23 @@ function App() {
               (n, i) =>
                 n > 0 && (
                   <div className="row" key={i}>
-                    <img src={"/p" + i + ".webp"} alt="" />
+                    <img src={products[i].image} alt="" />
                     <div>
-                      Oud Absolu · {sizes[i]} ml
+                      {products[i].name} · {products[i].ml} ml
                       <div className="qty">
                         <button
                           aria-label={
                             n === 1
-                              ? "Remove " + sizes[i] + " ml"
-                              : "Decrease " + sizes[i] + " ml"
+                              ? "Remove " +
+                                products[i].name +
+                                " " +
+                                products[i].ml +
+                                " ml"
+                              : "Decrease " +
+                                products[i].name +
+                                " " +
+                                products[i].ml +
+                                " ml"
                           }
                           onClick={() => adjust(i, -1)}
                         >
@@ -422,7 +439,14 @@ function App() {
                         </button>
                         {n}
                         <button
-                          aria-label={"Increase " + sizes[i] + " ml"}
+                          aria-label={
+                            "Increase " +
+                            products[i].name +
+                            " " +
+                            products[i].ml +
+                            " ml"
+                          }
+                          disabled={n >= limit}
                           onClick={() => adjust(i, 1)}
                         >
                           <Plus />
@@ -436,9 +460,8 @@ function App() {
             <h4 className="subtotal" aria-live="polite">
               Subtotal <span>USD ${total}</span>
             </h4>
-            <p className="availability">
-              Online ordering is currently unavailable.
-            </p>
+            {new URLSearchParams(location.search).get("checkout") !==
+              "success" && <Checkout cart={cart} />}
           </>
         ) : (
           <p>Your bag is empty.</p>

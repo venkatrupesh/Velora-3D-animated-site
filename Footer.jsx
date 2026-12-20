@@ -6,6 +6,7 @@ export const information = {
     "50 ml · Signature · $169",
     "100 ml · Grand Flacon · $249",
     "All three sizes contain the same Oud Absolu eau de parfum. Choose the travel spray for a small bag or the larger flacons for your dressing table.",
+    "Rose Velours and Cédrat Verde · 50 ml · $169 each",
   ],
   "Fragrance care": [
     "Store your bottle upright, away from direct sun and heat. Keep the cap on between wears.",
@@ -14,18 +15,18 @@ export const information = {
   "Shopping help": [
     "Choose a size to see its bottle and price. Select the bottle for an interactive look.",
     "Open your bag to change quantities. Reduce an item to zero to remove it. Your selection stays in this browser between visits when local storage is available.",
-    "Online ordering is currently unavailable. Adding a fragrance to your bag does not reserve it.",
+    "When available, checkout opens on Stripe for US delivery. Your bag holds up to ten of each item.",
   ],
   "Terms & Conditions": [
     "This site presents the VELORA fragrance collection for browsing and personal use. Please use the site without interfering with its operation or other visitors.",
     "Prices are shown in US dollars. Bottle illustrations and animations show the design, and the listed milliliter size indicates the volume.",
-    "Your bag is a saved selection. No order is placed, payment collected or delivery arranged through this site.",
+    "A saved bag does not reserve inventory. Check your items and total before confirming payment on Stripe.",
     "Please obtain permission before reusing VELORA artwork or branding for commercial purposes.",
   ],
   Privacy: [
     "This site stores the quantity of each bottle size in your browser so your bag is available on your next visit.",
     "To remove your selections, reduce each quantity to zero. Clearing site data in your browser also removes your saved bag.",
-    "This site does not ask for your payment details or email address.",
+    "Stripe processes payments and collects contact and shipping information for the merchant. A temporary cookie connects your browser to the checkout session.",
   ],
   Accessibility: [
     "Use Tab to move between controls and Enter to select them. Escape closes open panels.",
@@ -65,6 +66,7 @@ export default function Footer({ open, count }) {
           <a href="#house">Our House</a>
           <a href="#notes">Fragrance notes</a>
           <a href="#ritual">The Ritual</a>
+          <a href="#editions">Editions</a>
         </div>
         <div>
           <h4>Client care</h4>
