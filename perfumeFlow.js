@@ -8,9 +8,12 @@ const gold = ["#825016", "#ffdf84", "#fffce4", "#de8d29", "#fff9ca", "#a4742b"];
 const ruby = ["#360311", "#a91336", "#ff9482", "#99162a", "#f45245", "#500619"];
 const lime = ["#14200a", "#819016", "#fff29b", "#606604", "#d4b729", "#314516"];
 
-export function perfumeFlow(root, controls) {
-  const stage = root.firstElementChild;
-  const [rose, green, canvas] = stage.children;
+const amber = ["#692007", "#d65b0a", "#ffd584", "#a33a06", "#ffac31", "#4b1905"];
+
+export function perfumeFlow(root, controls, oudCanvas = null) {
+  const stage = oudCanvas ? oudCanvas.parentElement : root.firstElementChild;
+  const [rose, green, waveCanvas] = stage.children;
+  const canvas = oudCanvas || waveCanvas;
   const ctx = canvas.getContext("2d");
   let width,
     height,
@@ -40,6 +43,12 @@ export function perfumeFlow(root, controls) {
   }
   function read() {
     const top = root.getBoundingClientRect().top;
+    if (oudCanvas) {
+      target = clamp((-top / height - .32) / .68);
+      const visible = target > 0 && -top < height * 2.2;
+      if (visible !== seen) start();
+      return;
+    }
     const arrival = smooth(1 - Math.max(0, top) / height);
     target = clamp((-top / travel - 0.18) / 0.64);
     if (!seen) progress = target;
@@ -92,16 +101,18 @@ export function perfumeFlow(root, controls) {
     (_, i, a) => i / (phone ? 110 : 170),
   );
   function draw() {
-    const p = smooth(progress);
+    const p = oudCanvas
+      ? .08 + .42 * smooth(progress) + .065 * sin(time * .93)
+      : smooth(progress);
     const size = Math.min(height, width);
-    const body = width > height ? 0.287 : 0.5;
-    const mobile = width <= height;
+    const body = !oudCanvas && width > height ? 0.287 : 0.5;
+    const mobile = oudCanvas ? matchMedia("(max-width:760px) and (min-height:611px),(max-aspect-ratio:9/10)").matches : width <= height;
     const rim = ctx && pigment(gold, time * 0.9);
     if (ctx) {
       ctx.clearRect(0, 0, width, height);
       // Iridescent reflected light travels along the pool, even between scrolls.
       const pool = mobile ? height * 0.49 : height * 0.854;
-      const tint = pigment(p > 0.5 ? lime : ruby, time * 0.64);
+      const tint = pigment(oudCanvas ? amber : p > 0.5 ? lime : ruby, time * 0.64);
       ctx.globalCompositeOperation = "screen";
       for (let j = 0; j < 5; j++) {
         const a = samples.map(
@@ -158,8 +169,12 @@ export function perfumeFlow(root, controls) {
                 0.095 * bell((u - peak + 0.095) / 0.032)))
         );
       }
-      const a = samples.map(surface);
-      green.style.clipPath =
+      // The amber sheet flows behind the bottle without covering the size controls.
+      const crestY = (u) => oudCanvas
+        ? surface(u) * (mobile ? .46 : .72) + height * (mobile ? .087 : .17)
+        : surface(u);
+      const a = samples.map(crestY);
+      if (!oudCanvas) green.style.clipPath =
         "polygon(0 100%," +
         a
           .map(
@@ -182,8 +197,8 @@ export function perfumeFlow(root, controls) {
           (v, i) =>
             v + band[i] * (d + wrinkle * sin(samples[i] * 17 + time + d * 11)),
         );
-      const red = pigment(ruby, time + p * 10),
-        greenGold = pigment(lime, time - 8 * p);
+      const red = pigment(oudCanvas ? amber : ruby, time + p * 10),
+        greenGold = pigment(oudCanvas ? gold : lime, time - 8 * p);
       sheet(line(-0.44), a, red, 0.34);
       sheet(line(-0.22, 0.085), line(0.04), red, 0.74);
       sheet(a, line(0.95, 0.14), greenGold, 0.45);
@@ -209,12 +224,13 @@ export function perfumeFlow(root, controls) {
           phase * (1 - phase) * size * (0.3 + 0.88 * ((i * 0.537) % 1));
         bead(
           u * width,
-          surface(u) - lift * pulse,
+          crestY(u) - lift * pulse * (oudCanvas ? .65 : 1),
           1 + size * 0.009 * ((i * 0.71) % 1) ** 3,
           sin(phase * PI) * pulse,
         );
       }
-    } else if (ctx) green.style.clipPath = p === 0 ? "inset(100%)" : "none";
+    } else if (ctx && !oudCanvas) green.style.clipPath = p === 0 ? "inset(100%)" : "none";
+    if (oudCanvas) return;
     const active = Number(p > 0.53);
     if (stage.dataset.active !== String(active)) {
       stage.dataset.active = String(active);
@@ -241,8 +257,9 @@ export function perfumeFlow(root, controls) {
   }
   function start() {
     cancelAnimationFrame(frame);
-    seen =
-      root.getBoundingClientRect().top < innerHeight &&
+    seen = oudCanvas
+      ? target > 0 && -root.getBoundingClientRect().top < height * 2.2
+      : root.getBoundingClientRect().top < innerHeight &&
       root.getBoundingClientRect().bottom > 0;
     if (seen && !document.hidden) {
       last = performance.now();

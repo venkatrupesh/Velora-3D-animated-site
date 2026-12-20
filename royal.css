@@ -421,3 +421,47 @@ body #house {
     height: 100svh;
   }
 }
+
+/* Oud Absolu campaign. The opening pour has its own artwork and lighting. */
+.salon .setting {
+  background:radial-gradient(ellipse at 50% 51%,#582206 0%,#210c02 42%,#080301 78%);
+}
+.oudFlow {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:-1;
+  mask-image:linear-gradient(90deg,#0002,#0004 26%,#000 39% 61%,#0004 74%,#0002);
+}
+body .salon .bottleFocus .still {
+  --size:1;
+  width:min(88svh,53vw);
+  height:auto;
+  bottom:auto;
+  aspect-ratio:1;
+  filter:none;
+  mask-image:radial-gradient(ellipse 52% 60% at 50% 50%,black 73%,transparent 99%);
+}
+.salon .bottleFocus {isolation:isolate}
+.salon .bottleFocus .still span {
+  inset:9% 27% 13%;
+  width:auto;
+  height:auto;
+  mask-image:linear-gradient(transparent,#000 14% 85%,transparent);
+}
+body .salon .volume0 .still span {inset:18% 44% 12%}
+body .salon .volume2 .still span {inset:25% 13% 12%}
+.salon .volume2 .flacon {width:3.2em}
+.salon .volume2 .slice {border-radius:50% 50% 35% 35% / 46% 46% 54% 54%}
+.salon .volume2 .cap {width:.15em}
+.salon .stage img {mask-image:radial-gradient(ellipse closest-side,black 70%,transparent)}
+@media(max-width:760px) and (min-height:611px),(max-aspect-ratio:9/10) {
+  body .salon .bottleFocus .still {width:min(100vw,46svh)}
+  .salon .setting {background:radial-gradient(ellipse at 50% 29%,#642405,#160802 38%,#070302 68%)}
+  .oudFlow {mask-image:linear-gradient(transparent,#000 14% 42%,transparent 55%)}
+}
+@media(max-height:610px) and (orientation:landscape) {
+  body .salon .bottleFocus .still {width:min(78svh,49vw)}
+}

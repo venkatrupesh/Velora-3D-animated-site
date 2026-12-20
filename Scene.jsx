@@ -24,6 +24,30 @@ function label() {
   t.colorSpace = T.SRGBColorSpace;
   return t;
 }
+// Elliptical lathed profile with a flat foot, wide belly and tapered shoulders.
+function GrandFlacon({ map }) {
+  const profile = useMemo(() => new T.SplineCurve([
+    [0,-1.49],[.86,-1.49],[1.1,-1.39],[1.51,-.94],[1.64,-.5],
+    [1.55,-.07],[1.26,.29],[.79,.54],[.41,.62],[.36,.75],[0,.75]
+  ].map(([x,y])=>new T.Vector2(x,y))).getPoints(70), []);
+  return <group scale={[1,1,.54]}>
+    <mesh>
+      <latheGeometry args={[profile,96]} />
+      <meshPhysicalMaterial color="#ffe4b7" transparent opacity={.24}
+        roughness={.08} clearcoat={1} ior={1.5} envMapIntensity={.5} />
+    </mesh>
+    <mesh position={[0,.01,0]} scale={[.91,.85,.91]}>
+      <latheGeometry args={[profile,96]} />
+      <meshPhysicalMaterial color="#772302" emissive="#310901"
+        clearcoat={1} roughness={.19} envMapIntensity={.24} />
+    </mesh>
+    <mesh position={[0,-.49,1.66]}>
+      <planeGeometry args={[1.84,.92]} />
+      <meshBasicMaterial transparent map={map} toneMapped={false} />
+    </mesh>
+  </group>;
+}
+
 function Bottle({ angle, selected, reduced }) {
   const cap = useRef(),
     group = useRef(),
@@ -33,7 +57,7 @@ function Bottle({ angle, selected, reduced }) {
       progress = (box.top + box.height / 2 - innerHeight / 2) / innerHeight;
     if (reduced) progress = 0;
     camera.position.z =
-      Math.max(6.8, 5.7 / camera.aspect) +
+      Math.max(6.8, (selected === 2 ? 6.25 : 5.7) / camera.aspect) +
       Math.min(1, Math.abs(progress)) * 1.8;
     const size = [0.69, 0.84, 1][selected];
     const scale = reduced
@@ -78,6 +102,8 @@ function Bottle({ angle, selected, reduced }) {
             <meshBasicMaterial transparent map={map} toneMapped={false} />
           </mesh>
         </group>
+      ) : selected === 2 ? (
+        <GrandFlacon map={map} />
       ) : (
         <>
           <RoundedBox
@@ -121,7 +147,7 @@ function Bottle({ angle, selected, reduced }) {
         <cylinderGeometry args={[0.31, 0.31, 0.35, 64]} />
         <meshStandardMaterial color="#efb868" metalness={0.85} />
       </mesh>
-      <group ref={cap} scale={selected === 0 ? [0.5, 1, 0.5] : [1, 1, 1]}>
+      <group ref={cap} scale={selected === 0 ? [0.5, 1, 0.5] : selected === 2 ? [1.38, 1, 1.38] : [1, 1, 1]}>
         {[
           [0.67, 0.51, 1.24],
           [0.68, 0.025, 1.49],
@@ -212,7 +238,8 @@ export default function Scene({ done, fail, selected, reduced }) {
             scale={6}
             blur={2}
             far={3}
-            frames={1}
+            key={selected}
+            frames={2}
           />
         </Canvas>
       }

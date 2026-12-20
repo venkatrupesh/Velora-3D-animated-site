@@ -59,7 +59,7 @@ export default function Fallback({ reduced, selected }) {
                 (i - 25) * (selected === 0 ? 0.013 : 0.02) +
                 "em) scaleX(" +
                 (1 -
-                  (selected === 0
+                  (selected !== 1
                     ? 1 - Math.sqrt(1 - Math.pow((i - 25) / 25, 2))
                     : 0.09 * Math.pow((i - 25) / 25, 12))) +
                 ")",
@@ -75,7 +75,7 @@ export default function Fallback({ reduced, selected }) {
                 "rotateY(" +
                 9 * i +
                 "deg) translateZ(" +
-                (selected === 0 ? ".32em" : ".62em") +
+                (selected === 0 ? ".32em" : selected === 2 ? ".86em" : ".62em") +
                 ")",
             }}
           />
