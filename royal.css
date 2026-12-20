@@ -426,15 +426,6 @@ body #house {
 .salon .setting {
   background:radial-gradient(ellipse at 50% 51%,#582206 0%,#210c02 42%,#080301 78%);
 }
-.oudFlow {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:-1;
-  mask-image:linear-gradient(90deg,#0002,#0004 26%,#000 39% 61%,#0004 74%,#0002);
-}
 body .salon .bottleFocus .still {
   --size:1;
   width:min(88svh,53vw);
@@ -461,7 +452,6 @@ body .salon .volume2 .still span {inset:25% 13% 12%}
 @media(max-width:760px) and (min-height:611px),(max-aspect-ratio:9/10) {
   body .salon .bottleFocus:is(.volume2,.bottleFocus) .still {width:min(100vw,46svh)}
   .salon .setting {background:radial-gradient(ellipse at 50% 29%,#642405,#160802 38%,#070302 68%)}
-  .oudFlow {mask-image:linear-gradient(transparent,#000 14% 42%,transparent 55%)}
 }
 @media(max-height:610px) and (orientation:landscape) {
   body .salon .bottleFocus .still {width:min(78svh,49vw)}

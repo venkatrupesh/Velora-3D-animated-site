@@ -1,4 +1,3 @@
-import { perfumeFlow } from "./perfumeFlow.js";
 import Store, { StoreNav } from "./Store.jsx";
 import { readList, saveList } from "./orders.js";
 import { Journey, Spray } from "./Journey.jsx";
@@ -47,14 +46,6 @@ const links = [
 
 ];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function OudFlow() {
-  const ref = useRef();
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!reduced) return perfumeFlow(canvas.closest(".overture"), null, canvas);
-  }, []);
-  return <canvas className="oudFlow" ref={ref} aria-hidden="true" />;
-}
 function Showcase({ selected }) {
   const ref = useRef(),
     [near, set] = useState(false),
@@ -337,7 +328,6 @@ function App() {
 
             <section className="salon" aria-label="Oud Absolu eau de parfum">
               <div className="setting" />
-              <OudFlow />
               <div className="shimmer" />
               <div className="dust">
                 {Array.from({ length: 48 }, (_, i) => (
