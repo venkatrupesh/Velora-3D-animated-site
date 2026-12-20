@@ -64,3 +64,9 @@ The glass animation ships ready to run. To regenerate the sheets after editing f
 ## Landing and client care
 
 Opening.jsx uses the flacon cutout, a precisely clipped glass chamber and a time-based Canvas 2D liquid surface. Reduced motion shows a completed bottle. Footer.jsx holds the directory and information panels. Have the included draft terms and privacy copy reviewed before commercial use.
+
+## Storefront demo
+
+Shop includes a searchable catalog, price sorting, a browser-local wishlist and size selection. Buy now and Buy again create a separate checkout and preserve the current cart. Orders shows browser-local receipts. Stripe receipts are added after a successful verified return. This history does not sync between devices or track live shipments.
+
+For a demonstration build set VITE_STORE_DEMO=true before running npm run build. It uses a sample destination, simulated delivery charges and local order placement and cancellation. Keep this flag unset in Stripe deployments. Never rely on browser order history for fulfillment.

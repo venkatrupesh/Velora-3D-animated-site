@@ -112,3 +112,22 @@ test("return URL alone cannot prove payment", async () => {
     },
   );
 });
+
+import { receipt, reorder, totalOf } from "../orders.js";
+test("demo order snapshots quantities, includes shipping and can be reordered", () => {
+  const cart = [0, 1, 0, 2, 1];
+  const saved = receipt(cart, "demo", "VL-123", 12);
+  cart.fill(0);
+  assert.equal(saved.total, 688);
+  assert.deepEqual(reorder(saved.lines), [0, 1, 0, 2, 1]);
+  assert.equal(totalOf(reorder(saved.lines)), 676);
+});
+test("buy again uses current catalog, skips missing items and caps quantities", () => {
+  assert.deepEqual(
+    reorder([
+      { sku: "rose50", qty: 80 },
+      { sku: "retired", qty: 1 },
+    ]),
+    [0, 0, 0, 10, 0],
+  );
+});

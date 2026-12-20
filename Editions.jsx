@@ -112,10 +112,10 @@ export default function Editions({ add, scroll, reduced }) {
                   className="cta"
                   onClick={() => add(i + 3)}
                   aria-label={
-                    "Add " + product.name + " to bag for $" + product.price
+                    "Add " + product.name + " to cart for $" + product.price
                   }
                 >
-                  <ShoppingBag size={17} /> Add to bag — ${product.price}
+                  <ShoppingBag size={17} /> Add to cart — ${product.price}
                 </button>
               </div>
             </article>

@@ -14,18 +14,18 @@ export const information = {
   ],
   "Shopping help": [
     "Choose a size to see its bottle and price. Select the bottle for an interactive look.",
-    "Open your bag to change quantities. Reduce an item to zero to remove it. Your selection stays in this browser between visits when local storage is available.",
-    "When available, checkout opens on Stripe for US delivery. Your bag holds up to ten of each item.",
+    "Open your cart to change quantities. Reduce an item to zero to remove it. Your selection stays in this browser between visits when local storage is available.",
+    "When available, checkout opens on Stripe for US delivery. Your cart holds up to ten of each item.",
   ],
   "Terms & Conditions": [
     "This site presents the VELORA fragrance collection for browsing and personal use. Please use the site without interfering with its operation or other visitors.",
     "Prices are shown in US dollars. Bottle illustrations and animations show the design, and the listed milliliter size indicates the volume.",
-    "A saved bag does not reserve inventory. Check your items and total before confirming payment on Stripe.",
+    "A saved cart does not reserve inventory. Check your items and total before confirming payment on Stripe.",
     "Please obtain permission before reusing VELORA artwork or branding for commercial purposes.",
   ],
   Privacy: [
-    "This site stores the quantity of each bottle size in your browser so your bag is available on your next visit.",
-    "To remove your selections, reduce each quantity to zero. Clearing site data in your browser also removes your saved bag.",
+    "This site saves your wishlist, order history and product quantities in your browser so your cart is available on your next visit.",
+    "To remove your selections, reduce each quantity to zero. Clearing site data in your browser also removes your saved cart.",
     "Stripe processes payments and collects contact and shipping information for the merchant. A temporary cookie connects your browser to the checkout session.",
   ],
   Accessibility: [
@@ -62,6 +62,8 @@ export default function Footer({ open, count }) {
         </div>
         <div role="navigation" aria-label="Discover">
           <h4>Discover</h4>
+          <button onClick={() => open("Shop")}>Shop fragrances</button>
+          <button onClick={() => open("Orders")}>My orders</button>
           <a href="#fragrance">The Fragrance</a>
           <a href="#house">Our House</a>
           <a href="#notes">Fragrance notes</a>
@@ -71,9 +73,7 @@ export default function Footer({ open, count }) {
         <div>
           <h4>Client care</h4>
           {["Size guide", "Fragrance care", "Shopping help"].map(info)}
-          <button onClick={() => open("Your bag")}>
-            Shopping bag ({count})
-          </button>
+          <button onClick={() => open("Cart")}>Shopping cart ({count})</button>
         </div>
       </div>
       <div className="legal">

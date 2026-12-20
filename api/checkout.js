@@ -19,7 +19,12 @@ export default async function checkout(req, res) {
         "Set-Cookie",
         "velora_session=; Path=/api; HttpOnly; SameSite=Lax; Max-Age=0",
       );
-      return res.json({ paid: true, cart: session.metadata.cart, mode });
+      return res.json({
+        paid: true,
+        orderId: "VL-" + session.payment_intent.slice(-12),
+        cart: session.metadata.cart,
+        mode,
+      });
     }
     if (req.method !== "POST") return res.status(405).end();
     if (

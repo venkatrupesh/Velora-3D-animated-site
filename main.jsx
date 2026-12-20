@@ -1,3 +1,5 @@
+import Store, { StoreNav } from "./Store.jsx";
+import { readList, saveList } from "./orders.js";
 import { Journey, Spray } from "./Journey.jsx";
 import Fallback from "./Fallback.jsx";
 import React, { useEffect, useRef, useState, lazy, Suspense } from "react";
@@ -8,8 +10,6 @@ import {
   ShoppingBag,
   Menu,
   X,
-  Minus,
-  Plus,
   ChevronDown,
 } from "lucide-react";
 import gsap from "gsap";
@@ -29,7 +29,7 @@ import Footer, { information } from "./Footer.jsx";
 import "./launch.css";
 import "./layout.css";
 import Editions from "./Editions.jsx";
-import Checkout, { useReturn } from "./Checkout.jsx";
+import { useReturn } from "./Checkout.jsx";
 import { products, restoreCart, limit } from "./catalog.js";
 gsap.registerPlugin(ScrollTrigger);
 const Scene = lazy(() => import("./Scene.jsx"));
@@ -118,7 +118,15 @@ function App() {
       return restoreCart();
     }
   });
-  const notice = useReturn(P, C);
+  const [orders, setOrders] = useState(() => readList("velora.orders"));
+  const [storageError, setError] = useState(false);
+  function updateOrders(list) {
+    setOrders(list);
+    setError(!saveList("velora.orders", list));
+  }
+  const notice = useReturn(P, C, (o) =>
+    updateOrders([o, ...orders.filter((item) => item.id !== o.id)]),
+  );
   const focusBottle = useRef(false);
   useEffect(() => {
     if (!spin && focusBottle.current)
@@ -137,8 +145,7 @@ function App() {
   }, [menu, spin]);
   const dialog = useRef(),
     scroll = useRef();
-  const count = cart.reduce((s, n) => s + n, 0),
-    total = cart.reduce((s, n, i) => s + n * prices[i], 0);
+  const count = cart.reduce((s, n) => s + n, 0);
   function adjust(i, d) {
     C((old) =>
       old.map((n, j) => (j === i ? Math.min(limit, Math.max(0, n + d)) : n)),
@@ -146,7 +153,7 @@ function App() {
   }
   function add(index) {
     adjust(index, 1);
-    P("Your bag");
+    P("Cart");
   }
   useEffect(() => {
     try {
@@ -155,7 +162,8 @@ function App() {
   }, [cart]);
   useEffect(() => {
     if (panel) {
-      dialog.current.showModal();
+      if (!dialog.current.open) dialog.current.showModal();
+      dialog.current.querySelector(".close")?.focus({ preventScroll: true });
       dialog.current.scrollTop = 0;
       scroll.current?.stop();
     } else {
@@ -245,16 +253,14 @@ function App() {
             </a>
           ))}
         </nav>
-        <button
-          className="bag"
-          onClick={() => {
+        <StoreNav
+          count={count}
+          panel={panel}
+          open={(name) => {
             setMenu(false);
-            P("Your bag");
+            P(name);
           }}
-        >
-          <ShoppingBag size={19} />
-          Bag ({count})
-        </button>
+        />
         <button
           aria-controls="primary"
           aria-label={menu ? "Close menu" : "Open menu"}
@@ -290,13 +296,9 @@ function App() {
                   Oud <em>Absolu</em>
                 </h1>
                 <Opening reduced={reduced} />
-                <a
-                  className="cta"
-                  href="#fragrance"
-                  onClick={() => setSpin(false)}
-                >
-                  Discover the scent <ArrowRight size={20} />
-                </a>
+                <button className="cta" onClick={() => P("Shop")}>
+                  Shop fragrances <ArrowRight size={20} />
+                </button>
               </div>
               <div className="under">
                 <a href="#fragrance" aria-label="Scroll down">
@@ -374,7 +376,7 @@ function App() {
                 </div>
                 <button className="cta" onClick={() => add(selected)}>
                   <ShoppingBag size={18} />
-                  Add to bag
+                  Add to cart
                 </button>
               </div>
             </section>
@@ -389,7 +391,11 @@ function App() {
       </main>
       <Footer open={P} count={count} />
       <dialog
-        className="drawer"
+        className={
+          "drawer" +
+          (panel === "Shop" ? " whole" : "") +
+          (!information[panel] ? " commerce" : "")
+        }
         data-lenis-prevent
         ref={dialog}
         onCancel={() => P("")}
@@ -405,74 +411,33 @@ function App() {
         <button className="close" aria-label="Close" onClick={() => P("")}>
           <X />
         </button>
-        <h3>{panel}</h3>
-        {panel === "Your bag" && notice && <p role="status">{notice}</p>}
         {information[panel] ? (
-          information[panel].map((line) => <p key={line}>{line}</p>)
-        ) : count ? (
           <>
-            {cart.map(
-              (n, i) =>
-                n > 0 && (
-                  <div className="row" key={i}>
-                    <img src={products[i].image} alt="" />
-                    <div>
-                      {products[i].name} · {products[i].ml} ml
-                      <div className="qty">
-                        <button
-                          aria-label={
-                            n === 1
-                              ? "Remove " +
-                                products[i].name +
-                                " " +
-                                products[i].ml +
-                                " ml"
-                              : "Decrease " +
-                                products[i].name +
-                                " " +
-                                products[i].ml +
-                                " ml"
-                          }
-                          onClick={() => adjust(i, -1)}
-                        >
-                          <Minus />
-                        </button>
-                        {n}
-                        <button
-                          aria-label={
-                            "Increase " +
-                            products[i].name +
-                            " " +
-                            products[i].ml +
-                            " ml"
-                          }
-                          disabled={n >= limit}
-                          onClick={() => adjust(i, 1)}
-                        >
-                          <Plus />
-                        </button>
-                      </div>
-                    </div>
-                    ${n * prices[i]}
-                  </div>
-                ),
-            )}
-            <h4 className="subtotal" aria-live="polite">
-              Subtotal <span>USD ${total}</span>
-            </h4>
-            {new URLSearchParams(location.search).get("checkout") !==
-              "success" && <Checkout cart={cart} />}
+            <h3>{panel}</h3>
+            {information[panel].map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+            <button className="line" onClick={() => P("Shop")}>
+              Shop fragrances <ArrowRight size={16} />
+            </button>
           </>
         ) : (
-          <p>Your bag is empty.</p>
-        )}
-        {(!information[panel] || panel === "Size guide") && (
-          <a className="line" href="#fragrance" onClick={() => P("")}>
-            {panel === "Your bag" && count
-              ? "Continue exploring"
-              : "Choose a size"}{" "}
-            <ArrowRight size={16} />
-          </a>
+          <Store
+            {...{
+              panel,
+              open: P,
+              cart,
+              setCart: C,
+              adjust,
+              add,
+              notice,
+              selected,
+              select: S,
+              orders,
+              updateOrders,
+              storageError,
+            }}
+          />
         )}
       </dialog>
     </>

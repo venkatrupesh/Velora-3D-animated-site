@@ -1,14 +1,15 @@
+import { receipt } from "./orders.js";
 import React, { useEffect, useRef, useState } from "react";
 
-export function useReturn(open, setCart) {
+export function useReturn(open, setCart, record) {
   const [notice, setNotice] = useState("");
   useEffect(() => {
     const state = new URLSearchParams(location.search).get("checkout");
     if (!["success", "cancel"].includes(state)) return;
-    open("Your bag");
+    open("Cart");
     if (state === "cancel") {
       history.replaceState(null, "", location.pathname);
-      setNotice("Checkout cancelled. Your bag has been saved.");
+      setNotice("Checkout cancelled. Your cart has been saved.");
       return;
     }
     setNotice("Checking your payment…");
@@ -17,6 +18,10 @@ export function useReturn(open, setCart) {
       .then((data) => {
         if (data.paid !== true) throw Error();
         history.replaceState(null, "", location.pathname);
+        if (data.orderId)
+          record(
+            receipt(data.cart.split(",").map(Number), data.mode, data.orderId),
+          );
         setCart((old) =>
           old.join(",") === data.cart ? old.map(() => 0) : old,
         );

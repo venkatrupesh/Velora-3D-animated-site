@@ -1,0 +1,338 @@
+.storeNav,
+.storeNav button,
+.titlePrice,
+.tools,
+.tools label,
+.variants,
+.cardActions,
+.delivery label {
+  display: flex;
+  align-items: center;
+}
+.storeNav {
+  gap: clamp(14px, 1.6vw, 30px);
+}
+.storeNav button {
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.storeNav span {
+  background: #e9c791;
+  color: #20140c;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+header .storeNav button:first-child {
+  border-bottom: 1px solid var(--gold);
+  color: var(--gold);
+}
+header .storeNav button:hover {
+  color: var(--gold);
+}
+header #primary {
+  gap: 1.45vw;
+  left: 46%;
+}
+@media (max-width: 1250px), (max-aspect-ratio: 1/1) {
+  header #primary {
+    display: none;
+    left: 50%;
+  }
+  header.open #primary {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    padding: 14px 6%;
+    background: #100b07fa;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 75svh;
+    overflow: auto;
+  }
+  header .menu {
+    display: flex;
+    margin-left: 18px;
+  }
+  header .storeNav {
+    margin-left: auto;
+  }
+}
+@media (max-width: 580px) {
+  body header,
+  body header.solid,
+  body header.open {
+    padding-inline: 4%;
+  }
+  header .logo {
+    font-size: clamp(15px, 4.7vw, 23px);
+    letter-spacing: 0.15em;
+  }
+  header .menu {
+    margin-left: 11px;
+  }
+  header .storeNav {
+    gap: 11px;
+  }
+  header .storeNav svg {
+    display: none;
+  }
+  header .storeNav button {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    gap: 4px;
+  }
+  header .storeNav span {
+    height: 17px;
+    width: 17px;
+  }
+}
+.drawer.commerce {
+  width: min(500px, 100%);
+  padding: 28px clamp(18px, 3vw, 40px) 50px;
+  background: #fbf7ef;
+}
+.drawer.whole {
+  width: min(1170px, 100%);
+}
+.commerce .close {
+  top: 26px;
+  right: 14px;
+}
+.commerce .storeNav {
+  gap: 20px;
+}
+.commerce .storeNav button[aria-pressed="true"] {
+  border-bottom: 1px solid #865124;
+  color: #865124;
+}
+.commerce h3 {
+  margin: 24px 0;
+  font-size: clamp(36px, 4vw, 54px);
+}
+.tools {
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  color: #463629;
+  font-size: 13px;
+}
+.tools label,
+.tools button,
+.tools select {
+  padding: 0 14px;
+  border: 1px solid #ccbfae;
+  height: 44px;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.tools label {
+  flex: 1;
+  gap: 10px;
+  min-width: 240px;
+  background: #fffdf8;
+}
+.tools input {
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+}
+.tools button[aria-pressed="true"] {
+  background: #ecdbc5;
+  color: #5e3024;
+}
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+.shelves article {
+  display: flex;
+  flex-direction: column;
+}
+.productArt {
+  position: relative;
+  overflow: hidden;
+  background: #eee3d5;
+  aspect-ratio: 1.14;
+  border-radius: 4px;
+}
+.productArt img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+.productArt button {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  background: #fff9ee;
+  border-radius: 50%;
+  padding: 10px;
+  color: #70212e;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .productArt:hover img {
+    transform: scale(1.055);
+  }
+}
+.commerce small {
+  color: #885e38;
+  letter-spacing: 0.16em;
+  margin: 18px 0 8px;
+}
+.titlePrice {
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 15px;
+}
+.titlePrice h4 {
+  font: 400 clamp(25px, 2.5vw, 34px)/1 var(--serif);
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.shelves article p,
+.commerce .demoNote,
+.delivery p {
+  font-size: 13px;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+.shelves article p {
+  flex: 1;
+}
+.variants {
+  gap: 6px;
+  min-height: 42px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.variants button {
+  padding: 8px 12px;
+  border: 1px solid #c8b59c;
+}
+.variants button[aria-pressed="true"] {
+  background: #eee0cb;
+  border-color: #815326;
+}
+.cardActions {
+  gap: 8px;
+}
+.cardActions button,
+.primaryShop,
+.secondaryShop {
+  justify-content: center;
+  flex: 1;
+  background: #251710;
+  color: #fff9ed;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  min-height: 48px;
+  border: 1px solid #251710;
+  border-radius: 3px;
+}
+.cardActions button:last-child {
+  background: #ebc694;
+  color: #261508;
+  border-color: #ebc694;
+}
+.primaryShop,
+.secondaryShop {
+  width: 100%;
+  margin: 14px 0;
+}
+.secondaryShop {
+  background: transparent;
+  color: #251710;
+}
+.primaryShop:hover,
+.secondaryShop:hover,
+.cardActions button:hover {
+  color: white;
+  background: #693724;
+}
+.minor {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin: 10px 0;
+}
+.delivery {
+  border: 1px solid #ccbfae;
+  padding: 12px 18px;
+}
+.delivery label {
+  gap: 10px;
+  font-size: 14px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.delivery input {
+  accent-color: #623a26;
+}
+.receipt {
+  padding: 20px 0;
+  border-top: 1px solid #b8a890;
+}
+.commerce .row img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.commerce .row {
+  padding: 15px 0;
+}
+body:has(.commerce[open]) {
+  overflow: hidden;
+}
+@media (max-width: 850px) {
+  .shelves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .shelves {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .productArt {
+    aspect-ratio: 1.32;
+  }
+  .tools label {
+    flex-basis: 100%;
+  }
+  .tools button,
+  .tools select {
+    flex: 1;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .commerce .storeNav {
+    gap: 14px;
+  }
+  .commerce .storeNav button {
+    font-size: 11px;
+  }
+  .commerce .storeNav svg {
+    display: none;
+  }
+}
+
+.delivery input[type="radio"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  appearance: auto;
+}
