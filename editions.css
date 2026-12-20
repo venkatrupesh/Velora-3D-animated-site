@@ -7,7 +7,7 @@
   position: sticky;
   top: 0;
   height: 100svh;
-  overflow: hidden;
+  overflow: clip;
 }
 #editions::before {
   content: "";
@@ -24,7 +24,7 @@
   --glow: #d7323e;
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
   display: flex;
   align-items: center;
@@ -115,7 +115,7 @@
     #000 68%,
     transparent 98%
   );
-  overflow: hidden;
+  overflow: clip;
 }
 .bottlePortrait img {
   width: 100%;
