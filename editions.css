@@ -1,5 +1,5 @@
 #editions {
-  height: 300svh;
+  height: 330svh;
   position: relative;
   background: #090403;
 }
@@ -9,45 +9,166 @@
   height: 100svh;
   overflow: hidden;
 }
+#editions::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  height: 12svh;
+  pointer-events: none;
+  background: linear-gradient(transparent, #090403);
+}
 .edition {
-  --drift: 0;
+  --veil: 0;
+  --shade: #591221;
+  --glow: #d7323e;
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   align-items: center;
+  color: #fff4e5;
   background: radial-gradient(
-    ellipse at 40% 50%,
-    #53121d,
-    #200609 55%,
-    #080304
+    ellipse at 32% 47%,
+    var(--shade),
+    #0b0606 66%,
+    #050303
   );
-  color: #fff2e5;
 }
 .edition:nth-child(2) {
+  --shade: #303d0e;
+  --glow: #a6aa21;
   background: radial-gradient(
-    ellipse at 40% 50%,
-    #384818,
-    #0b1d11 55%,
-    #040a06
+    ellipse at 32% 47%,
+    var(--shade),
+    #090c04 66%,
+    #030502
   );
 }
-.edition img {
+.essenceAura,
+.essenceAura:before,
+.essenceAura:after {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 56%;
+  inset: -12%;
+  content: "";
+  pointer-events: none;
+}
+.essenceAura {
+  opacity: 0.6;
+  background: radial-gradient(
+    ellipse 40% 24% at 36% 47%,
+    var(--glow),
+    transparent
+  );
+  animation: breatheEssence 8s ease-in-out infinite alternate;
+}
+.essenceAura:before,
+.essenceAura:after {
+  background: repeating-radial-gradient(
+    ellipse 72% 47% at 5% 6%,
+    transparent 72%,
+    #ffd58c28 75%,
+    transparent 78%,
+    var(--glow) 79%,
+    transparent 82%,
+    transparent 96%
+  );
+  opacity: 0.46;
+  filter: blur(16px);
+  transform-origin: 35% 50%;
+  animation: silkFlow 16s ease-in-out infinite alternate;
+}
+.essenceAura:after {
+  animation-delay: -10s;
+  animation-direction: alternate-reverse;
+  opacity: 0.3;
+}
+@keyframes silkFlow {
+  from {
+    transform: translate(-8%, 4%) rotate(-22deg) scale(0.96);
+  }
+  to {
+    transform: translate(9%, -6%) rotate(18deg) scale(1.24);
+  }
+}
+@keyframes breatheEssence {
+  from {
+    transform: translate(-3%, 5%) scale(0.97);
+    opacity: 0.48;
+  }
+  to {
+    transform: translate(6%, -5%) scale(1.1);
+    opacity: 0.86;
+  }
+}
+.bottlePortrait {
+  position: absolute;
+  width: min(62vw, 89svh);
+  aspect-ratio: 1;
+  left: 28.7%;
+  top: 53%;
+  transform: translate(-50%, -50%)
+    translateY(calc((1 - var(--arrival, 1)) * 9svh));
+  mask-image: radial-gradient(
+    ellipse 53% 60% at center,
+    #000 68%,
+    transparent 98%
+  );
+  overflow: hidden;
+}
+.bottlePortrait img {
+  width: 100%;
   height: 100%;
-  object-fit: cover;
-  mask-image: linear-gradient(90deg, black 68%, transparent);
-  transform: scale(calc(1 + var(--drift) * 0.19))
-    rotate(calc(var(--drift) * -6deg));
+  display: block;
+}
+.bottlePortrait:after {
+  content: "";
+  position: absolute;
+  inset: 6% 27% 14%;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+      112deg,
+      transparent 39%,
+      #fff4ce17 44%,
+      #ffe7ab59 47%,
+      #ffeba11c 49%,
+      transparent 55%
+    )
+    100% 50%/370% 100%;
+  mask-image: linear-gradient(transparent, #000 10%, #000 88%, transparent);
+  animation: goldGlint 7.5s ease-in-out infinite;
+}
+@keyframes goldGlint {
+  0%,
+  18% {
+    background-position: 100% 50%;
+  }
+  62%,
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.perfumeFlow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.editionLine {
+  width: 42px;
+  height: 1px;
+  background: currentColor;
 }
 .editionCopy {
   position: relative;
   margin-left: 57%;
   padding: 72px 0;
-  transform: translateY(calc(var(--drift) * 5vh));
-  opacity: clamp(0, calc(1.35 - var(--drift) * 1.95), 1);
+  transform: translateY(
+    calc(var(--veil) * 3svh + (1 - var(--arrival, 1)) * 5svh)
+  );
+  opacity: calc((1 - var(--veil)) * var(--arrival, 1));
 }
 .editionCopy h2 {
   font: 400 min(8vw, 12svh)/0.88 var(--serif);
@@ -71,13 +192,6 @@
 .editionCopy .cta {
   margin: 2svh 0 0;
   padding: 18px 26px;
-}
-.folio > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
 }
 .editionSwitch {
   position: absolute;
@@ -134,12 +248,10 @@
     justify-content: flex-end;
     text-align: center;
   }
-  .edition img {
-    top: 5%;
-    height: 52%;
-    width: 100%;
-    object-fit: contain;
-    mask-image: linear-gradient(transparent, black 16%, black 76%, transparent);
+  .bottlePortrait {
+    top: 31%;
+    left: 50%;
+    width: min(112vw, 52svh);
   }
   .editionCopy {
     margin: 0;
@@ -192,5 +304,53 @@
   }
   .editionSwitch {
     left: 24%;
+  }
+}
+
+.editionCopy .cta {
+  background: linear-gradient(110deg, #bd864a, #ffe5ae 48%, #e0ad68);
+  box-shadow: 0 6px 30px #0004;
+}
+.editionCopy .cta:hover {
+  filter: brightness(1.12);
+}
+.editionSwitch {
+  background: linear-gradient(transparent, #090503aa);
+  padding: 0 14px;
+}
+.editionSwitch button {
+  min-height: 42px;
+  justify-content: center;
+}
+@media (max-aspect-ratio: 1/1) {
+  .editionCopy .cta {
+    height: min(6.2svh, 52px);
+    padding-block: 8px;
+  }
+  .editionCopy h2 {
+    margin: 1.4svh 0;
+  }
+  .editionCopy p {
+    font-size: min(5.2vw, 2.8svh);
+  }
+  .editionCopy small {
+    font-size: min(2.6vw, 1.6svh);
+  }
+  .editionSwitch {
+    bottom: 1.6svh;
+  }
+  .editionSwitch button {
+    font-size: min(10px, 2.6vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .essenceAura,
+  .essenceAura:before,
+  .essenceAura:after,
+  .bottlePortrait:after {
+    animation: none;
+  }
+  .bottlePortrait:after {
+    display: none;
   }
 }
