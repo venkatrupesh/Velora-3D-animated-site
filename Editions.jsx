@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from "react";
 import { ShoppingBag } from "lucide-react";
-import { products } from "./catalog.js";
+import { products, variants } from "./catalog.js";
 import "./editions.css";
 import { perfumeFlow } from "./perfumeFlow.js";
 
@@ -9,7 +9,7 @@ const editions = [
   ["Green citrus", "Citron peel", "Neroli", "Vetiver"],
 ];
 
-export default function Editions({ add, scroll, reduced }) {
+export default function Editions({ add, scroll, reduced, selection, select }) {
   const run = useRef(),
     controls = useRef();
   useLayoutEffect(() => {
@@ -20,7 +20,7 @@ export default function Editions({ add, scroll, reduced }) {
     const y =
       scrollY +
       root.getBoundingClientRect().top +
-      i * (root.offsetHeight - root.firstElementChild.offsetHeight);
+      i * root.querySelector("#cedrat").offsetTop;
     if (scroll.current)
       scroll.current.scrollTo(y, {
         duration: 2.35,
@@ -32,33 +32,39 @@ export default function Editions({ add, scroll, reduced }) {
     <div id="editions" ref={run} className={reduced ? "stacked" : ""}>
       <div className="folio">
         {editions.map(([family, ...notes], i) => {
-          const product = products[i + 3],
+          const index = selection[i+1], product = products[index],
             [first, last] = product.name.split(" ");
           return (
-            <article className="edition" key={product.sku}>
+            <article id={reduced && i===1?"cedrat":undefined} className="edition" key={product.name}>
               <div className="essenceAura" aria-hidden="true" />
-              <div className="bottlePortrait">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={product.image}
-                  alt={product.name + " eau de parfum"}
-                />
+              <div className="bottlePortrait" data-volume={product.ml}>
+                {variants[i+1].map(n=>(
+                  <img key={n} loading="lazy" decoding="async"
+                    className={index===n?"chosen":""}
+                    src={products[n].image}
+                    alt={index===n?product.name+" · "+product.ml+" ml":""}/>
+                ))}
               </div>
               <div className="editionCopy">
                 <small>
-                  <span className="editionLine" /> N° 0{i + 1}　/　{family}
+                  N° 0{i + 2}　/　{family}
                 </small>
                 <h2>
                   {first} <em>{last}</em>
                 </h2>
                 <p>{notes.join("  ·  ")}</p>
-                <small>Eau de parfum　/　{product.ml} ml</small>
+                <div role="group" aria-label={product.name+" size"} className="editionSizes">
+                  {variants[i+1].map(n=>(
+                    <button key={n} aria-pressed={index===n} onClick={()=>select(i+1,n)}>
+                      {products[n].ml} ml
+                    </button>
+                  ))}
+                </div>
                 <button
                   className="cta"
-                  onClick={() => add(i + 3)}
+                  onClick={() => add(index)}
                   aria-label={
-                    "Add " + product.name + " to cart for $" + product.price
+                    "Add " + product.name + " "+product.ml+" ml to cart for $" + product.price
                   }
                 >
                   <ShoppingBag size={17} /> Add to cart — ${product.price}
@@ -76,7 +82,7 @@ export default function Editions({ add, scroll, reduced }) {
               role="group"
               aria-label="Select edition"
             >
-              {products.slice(3).map((p, i) => (
+              {products.slice(3,5).map((p, i) => (
                 <button key={p.sku} onClick={() => choose(i)}>
                   {p.name}
                 </button>
@@ -85,6 +91,7 @@ export default function Editions({ add, scroll, reduced }) {
           </>
         )}
       </div>
+      {!reduced && <div id="cedrat" aria-hidden="true" />}
     </div>
   );
 }

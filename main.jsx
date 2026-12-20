@@ -37,11 +37,13 @@ const sizes = [10, 50, 100],
   prices = products.map((p) => p.price),
   names = ["Travel Spray", "Signature", "Grand Flacon"];
 const links = [
-  ["fragrance", "The Fragrance"],
+  ["fragrance", "Oud Absolu"],
+  ["editions", "Rose Velours"],
+  ["cedrat", "Cédrat Verde"],
   ["house", "Our House"],
   ["notes", "Notes"],
   ["ritual", "The Ritual"],
-  ["editions", "Editions"],
+
 ];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function Showcase({ selected }) {
@@ -109,8 +111,12 @@ class Boundary extends React.Component {
 function App() {
   const [spin, setSpin] = useState(false),
     [menu, setMenu] = useState(false),
-    [selected, S] = useState(1),
+    [selection, setSelection] = useState([1,3,4]),
     [panel, P] = useState("");
+  const selected = selection[0];
+  function select(family,index) {
+    setSelection(old=>old.map((value,i)=>i===family?index:value));
+  }
   const [cart, C] = useState(() => {
     try {
       return restoreCart(JSON.parse(localStorage.velora));
@@ -180,7 +186,20 @@ function App() {
       requestAnimationFrame(() =>
         document.querySelector(location.hash)?.scrollIntoView(),
       );
+    const chapters=links.map(([id])=>document.getElementById(id));
+    const tabs=header.querySelectorAll("nav a");
+    let active=-2;
     function stick() {
+      const center=innerHeight*.5;
+      let current=chapters.findLastIndex(el=>el.getBoundingClientRect().top<=center);
+      if(!reduced && current===1 && chapters[1].getBoundingClientRect().top<=-1.18*innerHeight)current=2;
+      if(current!==active){
+        active=current;
+        tabs.forEach((tab,i)=>{
+          if(i===active)tab.setAttribute("aria-current","location");
+          else tab.removeAttribute("aria-current");
+        });
+      }
       header.classList.toggle("solid", scrollY > 40);
     }
     stick();
@@ -231,7 +250,7 @@ function App() {
   const choices = (
     <div className="choices" role="group" aria-label="Bottle size">
       {sizes.map((v, i) => (
-        <button aria-pressed={selected === i} key={i} onClick={() => S(i)}>
+        <button aria-pressed={selected === i} key={i} onClick={() => select(0,i)}>
           {v} ml
         </button>
       ))}
@@ -331,8 +350,8 @@ function App() {
                   Bright bergamot. Velvet rose.
                   <br />A trail of oud and golden amber.
                 </p>
-                <a className="line" href="#notes">
-                  Explore the notes <ArrowDown size={15} />
+                <a className="line" href="#editions">
+                  Next · Rose Velours <ArrowDown size={15} />
                 </a>
               </div>
               <div className={"bottleFocus volume" + selected}>
@@ -382,12 +401,12 @@ function App() {
             </section>
           </div>
         </div>
+        <Editions {...{add,scroll,reduced,selection,select}} />
         <div className="houseRun">
           <House reduced={reduced} />
         </div>
         <Journey reduced={reduced} scroll={scroll} />
         <Ritual reduced={reduced} />
-        <Editions add={add} scroll={scroll} reduced={reduced} />
       </main>
       <Footer open={P} count={count} />
       <dialog
@@ -431,8 +450,8 @@ function App() {
               adjust,
               add,
               notice,
-              selected,
-              select: S,
+              selection,
+              select,
               orders,
               updateOrders,
               storageError,

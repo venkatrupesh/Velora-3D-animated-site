@@ -5,8 +5,7 @@ export const information = {
     "10 ml · Travel Spray · $49",
     "50 ml · Signature · $169",
     "100 ml · Grand Flacon · $249",
-    "All three sizes contain the same Oud Absolu eau de parfum. Choose the travel spray for a small bag or the larger flacons for your dressing table.",
-    "Rose Velours and Cédrat Verde · 50 ml · $169 each",
+    "All three sizes are available for Oud Absolu, Rose Velours and Cédrat Verde.",
   ],
   "Fragrance care": [
     "Store your bottle upright, away from direct sun and heat. Keep the cap on between wears.",
@@ -64,11 +63,13 @@ export default function Footer({ open, count }) {
           <h4>Discover</h4>
           <button onClick={() => open("Shop")}>Shop fragrances</button>
           <button onClick={() => open("Orders")}>My orders</button>
-          <a href="#fragrance">The Fragrance</a>
+          <a href="#fragrance">Oud Absolu</a>
+          <a href="#editions">Rose Velours</a>
+          <a href="#cedrat">Cédrat Verde</a>
           <a href="#house">Our House</a>
           <a href="#notes">Fragrance notes</a>
           <a href="#ritual">The Ritual</a>
-          <a href="#editions">Editions</a>
+
         </div>
         <div>
           <h4>Client care</h4>

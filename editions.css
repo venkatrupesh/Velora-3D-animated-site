@@ -354,3 +354,39 @@
     display: none;
   }
 }
+header #primary a[aria-current="location"]{color:var(--gold);text-decoration:underline;text-underline-offset:7px}
+@media(min-width:1251px) and (aspect-ratio>1/1){
+  header #primary{gap:1.2vw;left:46%}
+  header #primary a{letter-spacing:.1em}
+}
+.bottlePortrait img{
+  position:absolute;inset:0;opacity:0;transform:translateY(3%) scale(.95);
+  transition:opacity .42s ease,transform .7s cubic-bezier(.2,.75,.25,1);
+}
+.bottlePortrait img.chosen{opacity:1;transform:none}
+.bottlePortrait[data-volume="10"]:after{inset:12% 45% 16%}
+.bottlePortrait[data-volume="100"]:after{inset:26% 13% 16%}
+.editionSizes{display:flex;gap:8px}
+.editionSizes button{
+  height:44px;width:clamp(72px,6.5vw,96px);justify-content:center;
+  color:#fff5e6;font-size:14px;border:1px solid #e4c18e77;
+  transition:background .25s,color .25s;
+}
+.editionSizes button:hover{border-color:var(--gold)}
+.editionSizes button[aria-pressed=true]{background:#f4d49c;color:#281504}
+.editionCopy p{margin-bottom:3svh}
+@media(max-aspect-ratio:1/1){
+ .edition .bottlePortrait{top:29%;width:min(104vw,46svh)}
+ .editionSizes{justify-content:center}
+ .editionSizes button{height:clamp(32px,5svh,44px);font-size:13px}
+ .editionCopy p{margin-bottom:1.4svh}
+ .editionCopy .cta{margin-top:1.5svh}
+ .editionCopy{padding-bottom:max(10svh,64px)}
+ .editionCopy h2{font-size:min(12vw,6.5svh)}
+}
+@media(max-height:600px) and (orientation:landscape){
+ .editionSizes button{height:32px}
+ .editionCopy .cta{height:38px}
+ .editionCopy p{margin-bottom:2svh}
+}
+@media(prefers-reduced-motion:reduce){.bottlePortrait img,.editionSizes button{transition:none}}

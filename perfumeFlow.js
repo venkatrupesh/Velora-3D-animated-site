@@ -26,7 +26,7 @@ export function perfumeFlow(root, controls) {
   function measure() {
     width = stage.clientWidth;
     height = stage.clientHeight;
-    travel = Math.max(1, root.offsetHeight - height);
+    travel = Math.max(1, root.offsetHeight - 2 * height);
     const scale = Math.min(
       devicePixelRatio,
       phone ? 1.25 : 1.5,

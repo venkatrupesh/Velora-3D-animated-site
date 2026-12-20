@@ -4,6 +4,15 @@
     height: 318svh;
     margin-bottom: -100svh;
   }
+  body #editions {
+    height:430svh;
+    margin-bottom:-100svh;
+    background:transparent;
+    pointer-events:none;
+  }
+  body #editions .folio {pointer-events:auto}
+  body #editions:before {display:none}
+  #cedrat {position:absolute;top:209svh;height:1px;pointer-events:none}
   body .houseRun {
     height: 218svh;
     margin-bottom: -100svh;
@@ -24,6 +33,7 @@
     height: 100svh;
     pointer-events: auto;
   }
+  body .folio,
   body #house,
   body .pin,
   body #ritual {

@@ -336,3 +336,10 @@ body:has(.commerce[open]) {
   height: 16px;
   appearance: auto;
 }
+.shelves article .productArt:has(img[src*="rose"]),
+.shelves article .productArt:has(img[src*="citrus"]){background:#0b0705;aspect-ratio:1.14}
+.productArt img:is([src*="rose"],[src*="citrus"]){object-position:center 35%}
+@media(prefers-reduced-motion:no-preference){
+ .productArt img{animation:selectFlacon .36s ease-out}
+ @keyframes selectFlacon{from{opacity:.45;transform:translateY(3%)}}
+}

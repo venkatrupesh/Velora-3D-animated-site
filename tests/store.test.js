@@ -2,12 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import { order, settings, recordPayment, paid } from "../server/store.js";
-import { restoreCart } from "../catalog.js";
+import { restoreCart, products, variants } from "../catalog.js";
 import webhook from "../api/webhook.js";
 import checkout from "../api/checkout.js";
 
 test("existing bags retain their quantities", () => {
-  assert.deepEqual(restoreCart([1, 2, 3]), [1, 2, 3, 0, 0]);
+  assert.deepEqual(restoreCart([1, 2, 3]), [1, 2, 3, 0, 0, 0, 0, 0, 0]);
 });
 test("invalid orders never reach checkout", () => {
   for (const bad of [
@@ -16,15 +16,15 @@ test("invalid orders never reach checkout", () => {
     [],
     [0, 0, 0, 0, 0],
     [1, 2, 3],
-    [1, -1, 0, 0, 0],
-    [1, 2, 0, 0, 11],
+    [1, -1, 0, 0, 0, 0, 0, 0, 0],
+    [1, 2, 0, 0, 0, 0, 0, 0, 11],
     [1, 0, 0, 0, 1.5],
     [1, 0, 0, 0, "1"],
   ])
     assert.equal(order(bad), null);
 });
 test("mixed orders use catalog prices in USD", () => {
-  const data = order([1, 1, 1, 2, 1]);
+  const data = order(restoreCart([1, 1, 1, 2, 1]));
   assert.equal(
     data.line_items.reduce(
       (s, l) => s + l.quantity * l.price_data.unit_amount,
@@ -115,11 +115,11 @@ test("return URL alone cannot prove payment", async () => {
 
 import { receipt, reorder, totalOf } from "../orders.js";
 test("demo order snapshots quantities, includes shipping and can be reordered", () => {
-  const cart = [0, 1, 0, 2, 1];
+  const cart = [0, 1, 0, 2, 1, 0, 0, 0, 0];
   const saved = receipt(cart, "demo", "VL-123", 12);
   cart.fill(0);
   assert.equal(saved.total, 688);
-  assert.deepEqual(reorder(saved.lines), [0, 1, 0, 2, 1]);
+  assert.deepEqual(reorder(saved.lines), [0, 1, 0, 2, 1, 0, 0, 0, 0]);
   assert.equal(totalOf(reorder(saved.lines)), 676);
 });
 test("buy again uses current catalog, skips missing items and caps quantities", () => {
@@ -128,6 +128,26 @@ test("buy again uses current catalog, skips missing items and caps quantities", 
       { sku: "rose50", qty: 80 },
       { sku: "retired", qty: 1 },
     ]),
-    [0, 0, 0, 10, 0],
+    [0, 0, 0, 10, 0, 0, 0, 0, 0],
   );
+});
+
+test("all nine variants have distinct images, SKUs and matching checkout lines",()=>{
+  assert.equal(new Set(products.map(p=>p.image)).size,9);
+  assert.equal(new Set(products.map(p=>p.sku)).size,9);
+  for(const group of variants) {
+    assert.deepEqual(group.map(n=>products[n].ml),[10,50,100]);
+    assert.deepEqual(group.map(n=>products[n].price),[49,169,249]);
+    for(const n of group){
+      const cart=restoreCart();
+      cart[n]=2;
+      const data=order(cart);
+      assert.equal(data.line_items[0].price_data.product_data.metadata.sku,products[n].sku);
+      assert.equal(data.line_items[0].price_data.unit_amount,products[n].price*100);
+      assert.deepEqual(reorder(receipt(cart,"demo","VL-TEST").lines),cart);
+    }
+  }
+});
+test("previous five-slot carts keep both original 50 ml selections",()=>{
+  assert.deepEqual(restoreCart([0,0,0,1,2]),[0,0,0,1,2,0,0,0,0]);
 });

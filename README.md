@@ -27,7 +27,7 @@ Static hosting of dist enables browsing only. Deploy the full repository to Verc
 
 ## Editions and checkout
 
-The Editions link opens two additional chapters after The Ritual. Scroll or select the fragrance names. Reduced motion shows both chapters in sequence. Rose Velours and Cédrat Verde are proposed products with generated artwork and example prices. The five bag slots follow catalog.js order. Keep that order when changing the catalog or migrate saved bags.
+Scroll from Oud Absolu to Rose Velours and Cédrat Verde, then Our House, Notes and The Ritual. Scroll or select the fragrance names. Reduced motion shows both chapters in sequence. Rose Velours and Cédrat Verde are proposed products with generated artwork and example prices. The nine bag slots follow catalog.js order. Keep that order when changing the catalog or migrate saved bags.
 
 Run local checks with `node --test tests/store.test.js` and `npm run build`. Plain Vite serves only the storefront. Vercel runs the Node handlers in api/. Use the Vite framework preset, project root containing package.json and the default dist output. Confirm which Git repository your Vercel project watches before merging.
 

@@ -67,7 +67,8 @@ export function reveal() {
 
 export function blend() {
   const zones = [
-    [".houseRun", "#house", ".salon"],
+    ["#editions", ".folio", ".salon"],
+    [".houseRun", "#house", ".folio"],
     ["#notes", ".pin", "#house"],
     ["#ritual", "#ritual", ".pin"],
   ];

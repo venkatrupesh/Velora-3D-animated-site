@@ -12,28 +12,28 @@ import {
   ChevronLeft,
 } from "lucide-react";
 import Checkout from "./Checkout.jsx";
-import { products, limit, restoreCart } from "./catalog.js";
+import { products, limit, restoreCart, variants } from "./catalog.js";
 import { totalOf, receipt, reorder, readList, saveList } from "./orders.js";
 import "./store.css";
 const demo = import.meta.env.VITE_STORE_DEMO === "true";
 const scents = [
   {
-    index: 1,
+    group: 0,
     family: "Woody amber",
     notes: "Bergamot, Damask rose, oud and amber",
-    sizes: [0, 1, 2],
+    sizes: variants[0],
   },
   {
-    index: 3,
+    group: 1,
     family: "Floral",
     notes: "Damask rose, pink pepper and vanilla",
-    sizes: [3],
+    sizes: variants[1],
   },
   {
-    index: 4,
+    group: 2,
     family: "Citrus",
     notes: "Citron peel, neroli and vetiver",
-    sizes: [4],
+    sizes: variants[2],
   },
 ];
 export function StoreNav({ panel, open, count }) {
@@ -65,7 +65,7 @@ export default function Store({
   adjust,
   add,
   notice,
-  selected,
+  selection,
   select,
   orders,
   updateOrders,
@@ -103,7 +103,7 @@ export default function Store({
     saveList("velora.favorites", next);
   }
   const results = scents
-    .map((s) => ({ ...s, i: s.index === 1 ? selected : s.index }))
+    .map((s) => ({ ...s, i: selection[s.group] }))
     .filter((s) => {
       const p = products[s.i];
       return (
@@ -191,13 +191,13 @@ export default function Store({
             </>
           )}
           <div className="shelves">
-            {results.map(({ family, notes, i, sizes }) => {
+            {results.map(({ family, notes, i, sizes, group }) => {
               const p = products[i],
                 liked = saved.includes(p.name);
               return (
                 <article key={p.name}>
                   <div className="productArt">
-                    <img src={p.image} alt={p.name + " " + p.ml + " ml"} />
+                    <img key={p.sku} src={p.image} alt={p.name + " " + p.ml + " ml"} />
                     <button
                       aria-pressed={liked}
                       aria-label={"Save " + p.name}
@@ -212,18 +212,16 @@ export default function Store({
                     <strong>${p.price}</strong>
                   </div>
                   <p>{notes}</p>
-                  <div className="variants">
+                  <div className="variants" role="group" aria-label={p.name+" size"}>
                     {sizes.map((n) =>
-                      sizes.length > 1 ? (
+                      (
                         <button
                           key={n}
                           aria-pressed={i === n}
-                          onClick={() => select(n)}
+                          onClick={() => select(group,n)}
                         >
                           {products[n].ml} ml
                         </button>
-                      ) : (
-                        <span key={n}>50 ml · Eau de parfum</span>
                       ),
                     )}
                   </div>
