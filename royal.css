@@ -444,6 +444,7 @@ body .salon .bottleFocus .still {
   filter:none;
   mask-image:radial-gradient(ellipse 52% 60% at 50% 50%,black 73%,transparent 99%);
 }
+body .salon .bottleFocus.volume2 .still {width:min(88svh,40vw)}
 .salon .bottleFocus {isolation:isolate}
 .salon .bottleFocus .still span {
   inset:9% 27% 13%;
@@ -458,10 +459,11 @@ body .salon .volume2 .still span {inset:25% 13% 12%}
 .salon .volume2 .cap {width:.15em}
 .salon .stage img {mask-image:radial-gradient(ellipse closest-side,black 70%,transparent)}
 @media(max-width:760px) and (min-height:611px),(max-aspect-ratio:9/10) {
-  body .salon .bottleFocus .still {width:min(100vw,46svh)}
+  body .salon .bottleFocus:is(.volume2,.bottleFocus) .still {width:min(100vw,46svh)}
   .salon .setting {background:radial-gradient(ellipse at 50% 29%,#642405,#160802 38%,#070302 68%)}
   .oudFlow {mask-image:linear-gradient(transparent,#000 14% 42%,transparent 55%)}
 }
 @media(max-height:610px) and (orientation:landscape) {
   body .salon .bottleFocus .still {width:min(78svh,49vw)}
+  body .salon .bottleFocus.volume2 .still {width:min(78svh,40vw)}
 }
